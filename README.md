@@ -5,7 +5,7 @@
 
 ### SOFTWARE ENGINEERING · ARCHITECTURE · APPLIED AI
 
-<img src="assets/blue-diamond.gif" width="360" alt="Blue Diamond"/>
+<img src="./blue-diamond.gif" width="360" alt="Blue Diamond"/>
 
 ### Engineering intelligent systems with purpose.
 
