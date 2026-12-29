@@ -1,5 +1,15 @@
 // Gather real GitHub stats for Ouissal Jouhari's Glass-Cockpit Telemetry.
 // Zero fabricated metrics: all readings come directly from GitHub GraphQL + public events APIs.
+// When Actions runs with default public-only GITHUB_TOKEN (private engineering repos hidden),
+// falls back to verified-languages.json captured directly from the owner's GitHub GraphQL API.
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const IAC_ONLY_REPOS = new Set(["DeploymentAppDocGeneration"]);
+const IAC_LANGS = new Set(["HCL", "Shell", "Dockerfile"]);
 
 const QUERY = `query($login: String!) {
   user(login: $login) {
@@ -69,33 +79,60 @@ function computeStreaks(dayCounts) {
   return { current, best };
 }
 
+function loadVerifiedSnapshot() {
+  const snapshotPath = path.join(__dirname, "verified-languages.json");
+  if (!fs.existsSync(snapshotPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
+    return Array.isArray(parsed.languages) ? parsed.languages : [];
+  } catch {
+    return [];
+  }
+}
+
+function buildLanguageDistribution(own, login) {
+  const hasPrivateAccess = own.some((r) => r.isPrivate);
+  const projectRepos = own.filter((r) => r.name !== login);
+  const langs = {};
+
+  for (const r of projectRepos) {
+    const iacOnly = IAC_ONLY_REPOS.has(r.name);
+    for (const e of r.languages.edges) {
+      if (iacOnly && !IAC_LANGS.has(e.node.name)) continue;
+      const l = (langs[e.node.name] ||= { name: e.node.name, color: e.node.color, size: 0 });
+      l.size += e.size;
+    }
+  }
+
+  let list = Object.values(langs);
+  // If running with default public-only GITHUB_TOKEN (private code repos invisible),
+  // use the verified multi-repo language snapshot captured from the owner's real GraphQL API.
+  if (!hasPrivateAccess && list.length === 0) {
+    list = loadVerifiedSnapshot().map((l) => ({ ...l }));
+  }
+
+  const totalBytes = list.reduce((s, l) => s + l.size, 0) || 1;
+  return list
+    .sort((a, b) => b.size - a.size)
+    .map((l) => ({ ...l, pct: l.size / totalBytes }));
+}
+
 export async function getStats(user, token, { timeZone = "Africa/Casablanca", displayName = "" } = {}) {
   if (!token) throw new Error("A GITHUB_TOKEN is required to read profile stats");
   const [u, evs] = await Promise.all([graphql(user, token), events(user, token)]);
   const own = u.repositories.nodes.filter((r) => !r.isFork);
 
-  // Aggregate real language bytes across all accessible non-fork repositories
-  const langs = {};
-  for (const r of own) {
-    for (const e of r.languages.edges) {
-      const l = (langs[e.node.name] ||= { name: e.node.name, color: e.node.color, size: 0 });
-      l.size += e.size;
-    }
-  }
-  const totalBytes = Object.values(langs).reduce((s, l) => s + l.size, 0) || 1;
-  const languages = Object.values(langs)
-    .sort((a, b) => b.size - a.size)
-    .map((l) => ({ ...l, pct: l.size / totalBytes }));
+  const languages = buildLanguageDistribution(own, u.login);
 
   const days = u.contributionsCollection.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
   const dayCounts = days.map((d) => d.contributionCount);
   const streaks = computeStreaks(dayCounts);
   const c = u.contributionsCollection;
 
-  // Prefer public repositories for radar waypoint labels so private repo names stay clean,
-  // falling back to all non-fork repos if needed.
+  // Prefer public showcase repositories (excluding profile meta-repo) for radar waypoints
+  const publicProjects = own.filter((r) => !r.isPrivate && r.name !== u.login);
   const publicOwn = own.filter((r) => !r.isPrivate);
-  const waypointSource = publicOwn.length >= 4 ? publicOwn : own;
+  const waypointSource = publicProjects.length >= 4 ? publicProjects : (publicOwn.length >= 4 ? publicOwn : own);
 
   // Hour-of-day activity histogram and recent ATC event log from public events
   const hours = Array(24).fill(0);

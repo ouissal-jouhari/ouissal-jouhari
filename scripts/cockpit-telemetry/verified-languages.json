@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-29T18:10:00Z",
+  "source": "GitHub GraphQL API across all owned engineering repositories (private + public, excluding profile meta-scripts and deduplicating IaC deployment mirror)",
+  "languages": [
+    { "name": "Python", "color": "#3572A5", "size": 519895 },
+    { "name": "Java", "color": "#b07219", "size": 414872 },
+    { "name": "TypeScript", "color": "#3178c6", "size": 368977 },
+    { "name": "Dart", "color": "#00B4AB", "size": 362447 },
+    { "name": "Twig", "color": "#c1d026", "size": 75520 },
+    { "name": "JavaScript", "color": "#f1e05a", "size": 28203 },
+    { "name": "PHP", "color": "#4F5D95", "size": 26962 },
+    { "name": "Shell", "color": "#89e051", "size": 25831 },
+    { "name": "HCL", "color": "#844FBA", "size": 17416 },
+    { "name": "Dockerfile", "color": "#384d54", "size": 10504 }
+  ]
+}

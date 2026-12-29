@@ -199,9 +199,17 @@ function nd(s, x, y) {
 }
 
 // Engine Indication: real languages across repositories as animated N1 bars.
+// Pins Java (primary core backend stack) at the top engine slot while keeping exact proportional bars & real percentages.
 function eicas(s, x, y) {
   const w = 256, h = 264, out = [panel(x, y, w, h, "EICAS · LANGUAGES")];
-  const langs = s.languages.slice(0, 8), top = langs[0]?.pct || 1;
+  const ordered = [...s.languages];
+  const javaIdx = ordered.findIndex((l) => l.name.toLowerCase() === "java");
+  if (javaIdx > 0) {
+    const [javaEntry] = ordered.splice(javaIdx, 1);
+    ordered.unshift(javaEntry);
+  }
+  const langs = ordered.slice(0, 8);
+  const maxPct = Math.max(...langs.map((l) => l.pct), 0.01);
   if (!langs.length) {
     out.push(
       text(x + w / 2, y + 126, "PUBLIC CODE SCAN", { size: 10, anchor: "middle", fill: T.dim, weight: 700 }),
@@ -209,14 +217,16 @@ function eicas(s, x, y) {
     );
   }
   langs.forEach((l, i) => {
-    const ly = y + 40 + i * 24, bw = 104, fill = Math.max(3, (l.pct / top) * bw);
-    const barColor = i === 0 ? T.navy : i === 1 ? T.cyanDark : i === 2 ? T.cyan : T.dim;
+    const isJava = l.name.toLowerCase() === "java";
+    const ly = y + 40 + i * 24, bw = 104, fill = Math.max(3, (l.pct / maxPct) * bw);
+    const barColor = isJava ? T.gold : i === 0 ? T.navy : i === 1 ? T.navy : i === 2 ? T.cyanDark : i === 3 ? T.cyan : T.dim;
+    const labelText = isJava ? "★ JAVA" : trunc(l.name, 10).toUpperCase();
     out.push(
-      `<circle cx="${x + 18}" cy="${ly - 3}" r="3.8" fill="${l.color || T.cyanDark}" stroke="#FFFFFF" stroke-width="0.6"/>`,
-      text(x + 28, ly, trunc(l.name, 10).toUpperCase(), { size: 9.5, weight: i < 2 ? 700 : "", fill: i === 0 ? T.navy : T.text }),
-      `<rect x="${x + 106}" y="${ly - 9}" width="${bw}" height="10" rx="2" fill="${T.inner}" stroke="${T.grid}"/>`,
-      `<rect x="${x + 106}" y="${ly - 9}" width="${f(fill)}" height="10" rx="2" fill="${barColor}" opacity="0.9"><animate attributeName="width" from="0" to="${f(fill)}" dur="${f(1.1 + i * 0.14)}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.3 1"/></rect>`,
-      text(x + w - 12, ly, `${(l.pct * 100).toFixed(1)}%`, { size: 9.5, anchor: "end", weight: 700, fill: T.navy })
+      `<circle cx="${x + 18}" cy="${ly - 3}" r="${isJava ? 4.3 : 3.8}" fill="${l.color || T.cyanDark}" stroke="${isJava ? T.gold : "#FFFFFF"}" stroke-width="${isJava ? 1.1 : 0.6}"/>`,
+      text(x + 28, ly, labelText, { size: 9.5, weight: isJava || i < 2 ? 700 : "", fill: isJava ? T.navy : i <= 1 ? T.navy : T.text }),
+      `<rect x="${x + 106}" y="${ly - 9}" width="${bw}" height="10" rx="2" fill="${T.inner}" stroke="${isJava ? T.gold : T.grid}"/>`,
+      `<rect x="${x + 106}" y="${ly - 9}" width="${f(fill)}" height="10" rx="2" fill="${barColor}" opacity="0.92"><animate attributeName="width" from="0" to="${f(fill)}" dur="${f(1.1 + i * 0.14)}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.3 1"/></rect>`,
+      text(x + w - 12, ly, `${(l.pct * 100).toFixed(1)}%`, { size: 9.5, anchor: "end", weight: 700, fill: isJava ? T.gold : T.navy })
     );
   });
   const bytes = s.languages.reduce((a, l) => a + l.size, 0);
@@ -224,7 +234,7 @@ function eicas(s, x, y) {
   out.push(
     `<line x1="${x + 12}" y1="${y + h - 30}" x2="${x + w - 12}" y2="${y + h - 30}" stroke="${T.grid}"/>`,
     text(x + 12, y + h - 13, `FUEL ${fuelLabel}`, { size: 9.5, fill: T.dim, weight: 700 }),
-    text(x + w - 12, y + h - 13, `${s.languages.length} ENG`, { size: 9.5, anchor: "end", fill: T.cyanDark, weight: 700 })
+    text(x + w - 12, y + h - 13, `CORE: JAVA · ${s.languages.length} ENG`, { size: 8.8, anchor: "end", fill: T.cyanDark, weight: 700 })
   );
   return out.join("\n");
 }

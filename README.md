@@ -208,10 +208,10 @@
     <td width="50%" valign="top">
       <div align="center">
         <h4>◇ Databases</h4>
-        <img src="https://skillicons.dev/icons?i=postgres,redis,mongodb,sqlite&theme=light" alt="PostgreSQL, Redis, MongoDB, SQLite" height="38" />
+        <img src="https://skillicons.dev/icons?i=postgres,mysql,redis,mongodb,sqlite&theme=light" alt="PostgreSQL, MySQL, Redis, MongoDB, SQLite" height="38" />
         <br /><br />
         <sub>
-          <strong>PostgreSQL</strong> · <strong>SQL</strong> · <strong>SQL Server</strong> · <strong>Redis</strong> · <strong>MongoDB</strong> · <strong>SQLite</strong>
+          <strong>PostgreSQL</strong> · <strong>MySQL</strong> · <strong>SQL</strong> · <strong>SQL Server</strong> · <strong>Redis</strong> · <strong>MongoDB</strong> · <strong>SQLite</strong>
         </sub>
       </div>
     </td>
@@ -299,6 +299,21 @@
   <tr>
     <td width="50%" valign="top">
       <h4>
+        <a href="https://github.com/ouissal-jouhari/Pb_Repartout_Project">
+          Pb_Repartout_Project
+        </a>
+        <br />
+        <img src="https://img.shields.io/badge/JAVA_17_%C2%B7_JEE_%2F_SPRING_BOOT_3.5_%C2%B7_DEVSECOPS-0A1F44?style=flat-square&logo=openjdk&logoColor=38BDF8" alt="Java 17 JEE Spring Boot 3.5 DevSecOps" />
+      </h4>
+      <p>
+        Industrial maintenance, serialized equipment contract tracking, and technical assistance platform built in <strong>Java 17 / Spring Boot 3.5 (JEE WAR)</strong> with JSP/JSTL, <strong>Spring Security 6</strong> (RBAC &amp; CSRF), <strong>MySQL 8</strong>, and the <strong>TELEDIAG</strong> rule-based diagnostic engine (45+ fault categories). Includes real embedded-Tomcat JSP integration tests, <strong>JaCoCo</strong>, <strong>SonarQube</strong>, <strong>CycloneDX SBOM / Dependency-Track</strong>, <strong>Trivy</strong>, GHCR, gated DEV/Validation/PROD CI/CD, and Dockerized <strong>Prometheus/Grafana</strong> observability.
+      </p>
+      <p>
+        <img src="https://skillicons.dev/icons?i=java,spring,mysql,docker,prometheus,grafana,githubactions&theme=light" alt="Java, Spring Boot, MySQL, Docker, Prometheus, Grafana, GitHub Actions" height="28" />
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>
         <a href="https://github.com/ouissal-jouhari/Pb_ws-security-audit-lab">
           Pb_ws-security-audit-lab
         </a>
@@ -312,6 +327,8 @@
         <img src="https://skillicons.dev/icons?i=java,spring,redis,python,prometheus,grafana,docker,githubactions&theme=light" alt="Java, Spring Boot, Redis, Python, Prometheus, Grafana, Docker, GitHub Actions" height="28" />
       </p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h4>
         <a href="https://github.com/ouissal-jouhari/Pb_Medical_Document_Generation_Assistant">
@@ -325,23 +342,6 @@
       </p>
       <p>
         <img src="https://skillicons.dev/icons?i=python,fastapi,react,ts,postgres,prometheus,grafana,docker&theme=light" alt="Python, FastAPI, React, TypeScript, PostgreSQL, Prometheus, Grafana, Docker" height="28" />
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>
-        <a href="https://github.com/ouissal-jouhari/Pb_Site_Web_Cabinet">
-          Pb_Site_Web_Cabinet
-        </a>
-        <br />
-        <img src="https://img.shields.io/badge/INTERNSHIP_2025_%C2%B7_FULL--STACK_WEB-163A73?style=flat-square" alt="Internship 2025 Full-Stack Web" />
-      </h4>
-      <p>
-        Multilingual (FR/EN) medical practice web platform engineered with <strong>Symfony 7.3 (PHP 8.2)</strong>, Twig, Tailwind CSS v4, Alpine.js, PostgreSQL 16, and Nginx. Features dynamic medical specialty catalogs, CSRF-protected contact workflows with Symfony Mailer, Docker Compose containerization, PHPUnit test suites, and GitHub Actions CI/CD.
-      </p>
-      <p>
-        <img src="https://skillicons.dev/icons?i=php,symfony,tailwind,postgres,nginx,docker,githubactions&theme=light" alt="PHP, Symfony, Tailwind, PostgreSQL, Nginx, Docker, GitHub Actions" height="28" />
       </p>
     </td>
     <td width="50%" valign="top">
@@ -365,6 +365,19 @@
 #### ◇ Additional Engineering Projects
 
 <table>
+  <tr>
+    <td colspan="2" valign="top">
+      <strong>
+        <a href="https://github.com/ouissal-jouhari/Pb_Site_Web_Cabinet">Pb_Site_Web_Cabinet</a>
+      </strong>
+      &nbsp;<sub><code>Internship 2025 · Full-Stack Web</code></sub>
+      <br />
+      <p>
+        Multilingual (FR/EN) medical practice web platform engineered with <strong>Symfony 7.3 (PHP 8.2)</strong>, Twig, Tailwind CSS v4, Alpine.js, PostgreSQL 16, and Nginx. Features dynamic medical specialty catalogs, CSRF-protected contact workflows with Symfony Mailer, Docker Compose containerization, PHPUnit test suites, and GitHub Actions CI/CD.
+      </p>
+      <img src="https://skillicons.dev/icons?i=php,symfony,tailwind,postgres,nginx,docker,githubactions&theme=light" alt="PHP, Symfony, Tailwind, PostgreSQL, Nginx, Docker, GitHub Actions" height="24" />
+    </td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <strong>
