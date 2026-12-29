@@ -5,7 +5,13 @@
 
 ### SOFTWARE ENGINEERING · ARCHITECTURE · APPLIED AI
 
-<img src="./blue-diamond.gif" width="360" alt="Blue Diamond"/>
+<div align="center">
+  <img
+    src="https://raw.githubusercontent.com/ouissal-jouhari/ouissal-jouhari/main/blue-diamond.gif"
+    width="360"
+    alt="Blue Diamond"
+  />
+</div>
 
 ### Engineering intelligent systems with purpose.
 
