@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="960" height="232" role="img" aria-label="Technology and Engineering Ecosystem Panel">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6FAFF"/>
+      <stop offset="48%" stop-color="#E7F2FF"/>
+      <stop offset="100%" stop-color="#D9EBFF"/>
+    </linearGradient>
+
+    <linearGradient id="navyCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2A5C"/>
+      <stop offset="100%" stop-color="#071836"/>
+    </linearGradient>
+
+    <linearGradient id="glassCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#EEF6FF" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <linearGradient id="cyanBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Hexagonal mesh pattern echoing the Bee crystal hexagons -->
+    <pattern id="hexGrid" width="52" height="45" patternUnits="userSpaceOnUse">
+      <path d="M26,2 L48,14 L48,32 L26,44 L4,32 L4,14 Z" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.22"/>
+    </pattern>
+
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0A1F44" flood-opacity="0.12"/>
+    </filter>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main full-width 3D glass container -->
+  <rect x="2" y="2" width="956" height="228" rx="14" fill="url(#panelBg)" stroke="#ADCFF2" stroke-width="1.4"/>
+  <rect x="2" y="2" width="956" height="228" rx="14" fill="url(#hexGrid)"/>
+
+  <!-- Atmospheric glows -->
+  <ellipse cx="185" cy="145" rx="165" ry="70" fill="url(#nodeGlow)"/>
+  <ellipse cx="775" cy="145" rx="165" ry="70" fill="url(#nodeGlow)"/>
+
+  <!-- 3D perspective horizon & radar arc behind nodes -->
+  <g fill="none" stroke="#0EA5E9" opacity="0.24">
+    <ellipse cx="480" cy="222" rx="410" ry="72" stroke-dasharray="4 5" stroke-width="1"/>
+    <ellipse cx="480" cy="222" rx="280" ry="48" stroke-dasharray="2 4" stroke-width="0.9"/>
+  </g>
+
+  <!-- Interconnected constellation network lines -->
+  <g stroke="#0284C7" stroke-width="1" opacity="0.38" fill="none">
+    <path d="M90,104 L218,144 L360,118 L480,144 L600,118 L742,144 L870,104"/>
+    <path d="M218,144 L322,196 L480,144 L638,196 L742,144"/>
+  </g>
+
+  <!-- Animated signal pulses along network lines -->
+  <circle r="3.2" fill="#06B6D4" filter="url(#neonGlow)">
+    <animateMotion dur="5.2s" repeatCount="indefinite" path="M90,104 L218,144 L360,118 L480,144 L600,118 L742,144 L870,104"/>
+  </circle>
+  <circle r="2.8" fill="#D49B35" filter="url(#neonGlow)">
+    <animateMotion dur="6.4s" repeatCount="indefinite" path="M870,104 L742,144 L638,196 L480,144 L322,196 L218,144 L90,104"/>
+  </circle>
+
+  <!-- Corner brackets -->
+  <path d="M18,34 L18,18 L34,18 M942,34 L942,18 L926,18 M18,198 L18,214 L34,214 M942,198 L942,214 L926,214"
+        fill="none" stroke="#0A1F44" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Section header bar -->
+  <text x="40" y="34" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+        font-size="10" font-weight="700" letter-spacing="2.2" fill="#0284C7">
+    SYS.05 // TECHNICAL ARCHITECTURE &amp; CAPABILITIES
+  </text>
+  <text x="920" y="34" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+        font-size="10" font-weight="700" letter-spacing="1.8" fill="#1E3A6D">
+    7 DOMAINS · END-TO-END ENGINEERING
+  </text>
+
+  <text x="480" y="68" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif"
+        font-size="25" font-weight="800" letter-spacing="4" fill="#0A1F44">
+    TECHNOLOGY &amp; ENGINEERING ECOSYSTEM
+  </text>
+  <line x1="220" y1="80" x2="740" y2="80" stroke="url(#cyanBeam)" stroke-width="1.5"/>
+
+  <!-- 5 Floating 3D-inspired Core Pillar Cards (Java/Spring Boot & Architecture prominently highlighted) -->
+  <!-- Card 1: PRIMARY — JAVA & SPRING ECOSYSTEM -->
+  <g filter="url(#cardShadow)">
+    <rect x="34" y="102" width="212" height="96" rx="10" fill="url(#navyCard)" stroke="#38BDF8" stroke-width="1.5"/>
+    <rect x="46" y="114" width="66" height="17" rx="8.5" fill="#06B6D4" fill-opacity="0.22" stroke="#38BDF8" stroke-width="0.8"/>
+    <text x="79" y="126" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700" fill="#67E8F9">CORE FOCUS</text>
+    <text x="48" y="152" font-family="'Segoe UI',Arial,sans-serif" font-size="15.5" font-weight="800" fill="#FFFFFF">Java · Java EE</text>
+    <text x="48" y="170" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#7DD3FC">Spring Boot · Camunda 8</text>
+    <text x="48" y="187" font-family="ui-monospace,monospace" font-size="9" fill="#94B8DB">Microservices · Kafka · DDD</text>
+  </g>
+
+  <!-- Card 2: PRIMARY — SOFTWARE ARCHITECTURE -->
+  <g filter="url(#cardShadow)">
+    <rect x="260" y="102" width="176" height="96" rx="10" fill="url(#navyCard)" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="274" y="124" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="#38BDF8">ARCHITECTURE</text>
+    <text x="274" y="149" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">Distributed</text>
+    <text x="274" y="167" font-family="'Segoe UI',Arial,sans-serif" font-size="13.5" font-weight="700" fill="#BAE6FD">Systems</text>
+    <text x="274" y="187" font-family="ui-monospace,monospace" font-size="9" fill="#94B8DB">Clean Arch · EDA · REST</text>
+  </g>
+
+  <!-- Card 3: PRIMARY — DEVOPS & CLOUD -->
+  <g filter="url(#cardShadow)">
+    <rect x="450" y="102" width="176" height="96" rx="10" fill="url(#navyCard)" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="464" y="124" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="#38BDF8">CLOUD &amp; OPS</text>
+    <text x="464" y="149" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">DevOps &amp; AWS</text>
+    <text x="464" y="167" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#BAE6FD">CI/CD · Observability</text>
+    <text x="464" y="187" font-family="ui-monospace,monospace" font-size="9" fill="#94B8DB">Docker · K8s · Terraform</text>
+  </g>
+
+  <!-- Card 4: APPLIED AI & DATA -->
+  <g filter="url(#cardShadow)">
+    <rect x="640" y="102" width="140" height="96" rx="10" fill="url(#glassCard)" stroke="#7CB8F0" stroke-width="1.2"/>
+    <text x="654" y="124" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="#0284C7">APPLIED AI</text>
+    <text x="654" y="149" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="800" fill="#0A1F44">ML · DL · GNN</text>
+    <text x="654" y="167" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#1E40AF">LLM · OCR</text>
+    <text x="654" y="187" font-family="ui-monospace,monospace" font-size="9" fill="#475569">Python · FastAPI</text>
+  </g>
+
+  <!-- Card 5: SECURITY & DATA -->
+  <g filter="url(#cardShadow)">
+    <rect x="794" y="102" width="132" height="96" rx="10" fill="url(#glassCard)" stroke="#7CB8F0" stroke-width="1.2"/>
+    <text x="808" y="124" font-family="ui-monospace,monospace" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="#0284C7">SEC &amp; DATA</text>
+    <text x="808" y="149" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="800" fill="#0A1F44">Security</text>
+    <text x="808" y="167" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#1E40AF">OAuth2 · TLS</text>
+    <text x="808" y="187" font-family="ui-monospace,monospace" font-size="9" fill="#475569">Keycloak · SQL/NoSQL</text>
+  </g>
+
+  <!-- Subtle bottom status line -->
+  <text x="480" y="218" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+        font-size="9.5" letter-spacing="1.6" fill="#3B5B8A">
+    DESIGN · BUILD · AUTOMATE · SECURE · OBSERVE · SCALE
+  </text>
+</svg>

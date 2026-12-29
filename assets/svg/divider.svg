@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 38" width="1000" height="38" role="img" aria-label="Section Divider">
+  <defs>
+    <!-- Soft horizontal line gradient fading gracefully at outer edges -->
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A1F44" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#1E4B8F" stop-opacity="0.35"/>
+      <stop offset="38%" stop-color="#0EA5E9" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.95"/>
+      <stop offset="62%" stop-color="#0EA5E9" stop-opacity="0.72"/>
+      <stop offset="88%" stop-color="#1E4B8F" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0A1F44" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Subtle cyan radial halo centered behind the navy triangle -->
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#06B6D4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Refined deep navy metallic gradient for central triangle -->
+    <linearGradient id="triGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#163A73"/>
+      <stop offset="55%" stop-color="#0A1F44"/>
+      <stop offset="100%" stop-color="#06142E"/>
+    </linearGradient>
+
+    <filter id="cyanBlur" x="-40%" y="-80%" width="180%" height="260%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle breathing cyan/light-blue glow around the center -->
+  <ellipse cx="500" cy="19" rx="92" ry="13" fill="url(#centerGlow)">
+    <animate attributeName="opacity" values="0.55;0.95;0.55" dur="4.2s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Secondary faint inner cyan highlight line -->
+  <line x1="360" y1="19" x2="640" y2="19" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round" opacity="0.38" filter="url(#cyanBlur)"/>
+
+  <!-- Primary full-width minimalist horizontal line -->
+  <line x1="12" y1="19" x2="482" y2="19" stroke="url(#lineGrad)" stroke-width="1.25" stroke-linecap="round"/>
+  <line x1="518" y1="19" x2="988" y2="19" stroke="url(#lineGrad)" stroke-width="1.25" stroke-linecap="round"/>
+
+  <!-- Delicate symmetric framing ticks -->
+  <circle cx="476" cy="19" r="1.7" fill="#0EA5E9" opacity="0.85"/>
+  <circle cx="524" cy="19" r="1.7" fill="#0EA5E9" opacity="0.85"/>
+  <line x1="454" y1="19" x2="468" y2="19" stroke="#0A1F44" stroke-width="1.5" opacity="0.55"/>
+  <line x1="532" y1="19" x2="546" y2="19" stroke="#0A1F44" stroke-width="1.5" opacity="0.55"/>
+
+  <!-- Centered dark navy-blue downward triangular element with subtle cyan rim -->
+  <polygon points="490,12 510,12 500,28" fill="url(#triGrad)" stroke="#38BDF8" stroke-width="0.9" stroke-linejoin="round" filter="url(#cyanBlur)"/>
+  <!-- Tiny precision inner facet highlight -->
+  <polygon points="494.5,14.2 505.5,14.2 500,22.8" fill="none" stroke="#BAE6FD" stroke-width="0.55" opacity="0.65"/>
+</svg>

@@ -1,0 +1,49 @@
+name: Update Profile Telemetry & Flight-Path Radar
+
+on:
+  schedule:
+    - cron: "0 */12 * * *" # Refresh every 12 hours
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - ".github/workflows/profile-telemetry.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate Cockpit Telemetry SVG (Navy/Cyan Glass Theme)
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          COCKPIT_TELEMETRY_TZ: Africa/Casablanca
+          COCKPIT_DISPLAY_NAME: OUISSAL JOUHARI
+        run: |
+          node scripts/cockpit-telemetry/cli.mjs "${{ github.repository_owner }}" "dist/cockpit-telemetry.svg"
+
+      - name: Generate Flight-Path Radar SVG (F-22 · Navy/Cyan Cockpit Theme)
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/flight-path-radar/cli.mjs "${{ github.repository_owner }}" "dist/flight-path-radar.svg?plane=f22&theme=cockpit"
+
+      - name: Publish live SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
